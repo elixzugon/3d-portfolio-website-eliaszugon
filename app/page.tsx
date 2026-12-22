@@ -5,7 +5,6 @@ import ContactForm from '@/components/contact-form'
 import DisciplinePanels from '@/components/discipline-panels'
 import Footer from '@/components/footer'
 import GarmentHero from '@/components/garment-hero'
-import InteractiveAssetShowcase from '@/components/interactive-asset-showcase'
 import WorkGrid from '@/components/work-grid'
 import { featured } from '@/lib/work'
 
@@ -28,8 +27,6 @@ export default function Home() {
         <h2 className="section-title mb-10">What I make</h2>
         <DisciplinePanels />
       </section>
-
-      <InteractiveAssetShowcase />
 
       <section className="grid bg-[#ffa8d0] md:grid-cols-2">
         <img

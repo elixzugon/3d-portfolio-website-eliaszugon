@@ -104,7 +104,7 @@ export const work: WorkItem[] = [
   { ...tube('1ND2z40c3sE', 'Fruitopia pre-launch', 'Announces the launch of the Fruitopia collection.', ['ar', '3d-animation']), poster: '/previews/fruitopia.webp', preview: '/previews/fruitopia.mp4' },
 
   // Motion graphics
-  tube('gAKPrPHfKRc', 'Mounjaro opening', 'Made for a 20 × 3 metre panoramic LED screen, which is why the frame is so wide.', ['motion'], 4),
+  still('mounjaro', 'Mounjaro opening', 'Opening animation for a 20 × 3 metre panoramic LED screen.', ['motion'], '/previews/mounjaro.webp', 20 / 3),
   local('ambulance-planet', 'Ambulance planet', 'A tiny Costa Rica turns under an Emergencias Médicas ambulance.', ['motion'], '/motiongraphics/planeta-ambulancia.mp4', 'ambulance-planet'),
   local('revo-360', 'Revo 360 teaser', 'Paper, ink and halftone portraits for a fitness challenge.', ['motion'], '/motiongraphics/video-revo-360.mp4', 'revo-360'),
   local('funtasia-available', 'Funtasia, now available', 'Cut-out runway looks for Cosmic Factory.', ['motion', 'fashion'], '/motiongraphics/video-pngs.mp4', 'funtasia-available'),
@@ -209,5 +209,5 @@ export const workIn = (slug: DisciplineSlug) => work.filter(item => item.discipl
 export const featured = [
   'princesa', '_BE3mULdawo', 'ambulance-planet', 'cosmic-casino',
   'bodega-lamp', 'chess', 'bloke', 'revo-360',
-  'gAKPrPHfKRc',
+  'mounjaro',
 ].map(id => workById(id)!)

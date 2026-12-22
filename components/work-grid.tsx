@@ -29,7 +29,7 @@ export function PreviewMedia({ item, className }: { item: WorkItem; className?: 
     return () => observer.disconnect()
   }, [item.id])
 
-  const classes = cn('h-full w-full', item.backdrop ? 'object-contain p-[12%]' : 'object-cover', className)
+  const classes = cn('absolute inset-0 h-full w-full', item.backdrop ? 'object-contain p-[12%]' : 'object-cover', className)
 
   return item.preview ? (
     <video ref={ref} src={item.preview} poster={item.poster} muted loop playsInline preload="none" aria-hidden className={classes} />
@@ -159,7 +159,7 @@ export default function WorkGrid({ items, filterable = false }: { items: WorkIte
           >
             <button type="button" onClick={() => setOpen(index)} className="group block w-full text-left">
               <span
-                className="relative block overflow-hidden rounded-md bg-muted"
+                className="relative block min-h-28 w-full overflow-hidden rounded-md bg-muted"
                 style={{ aspectRatio: item.ratio, background: item.backdrop }}
               >
                 <PreviewMedia item={item} className="transition-transform duration-500 ease-out group-hover:scale-[1.04]" />
