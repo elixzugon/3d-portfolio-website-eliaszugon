@@ -1,13 +1,11 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Archivo } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import Navigation from '@/components/navigation'
 import { SpeedInsights } from '@vercel/speed-insights/next'
-import ScrollReveal from '@/components/scroll-reveal'
 
-const _geist = Geist({ subsets: ['latin'] });
-const _geistMono = Geist_Mono({ subsets: ['latin'] });
+const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo' })
 const siteUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.eliaszugon.com')
 
 export const metadata: Metadata = {
@@ -54,7 +52,7 @@ export const metadata: Metadata = {
     description: 'Explore 3D fashion visuals, motion graphics, augmented reality, video production, and interactive brand experiences.',
     images: [
       {
-        url: '/abstract-3d-creative-portfolio-background.jpg',
+        url: '/og.jpg',
         width: 1200,
         height: 630,
         alt: 'Elias Zugon creative portfolio preview',
@@ -65,7 +63,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Elias Zugon | 3D, Motion Graphics, AR, Video & Creative Technology',
     description: 'Explore 3D fashion visuals, motion graphics, augmented reality, video production, and interactive brand experiences.',
-    images: ['/abstract-3d-creative-portfolio-background.jpg'],
+    images: ['/og.jpg'],
   },
   formatDetection: {
     email: false,
@@ -89,10 +87,9 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body className={`font-sans antialiased bg-background text-foreground`}>
+    <html lang="en" className={archivo.variable} data-scroll-behavior="smooth">
+      <body className="font-sans antialiased bg-background text-foreground">
         <Navigation />
-        <ScrollReveal />
         <div className="min-h-screen">
           {children}
         </div>

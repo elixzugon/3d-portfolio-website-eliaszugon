@@ -4,103 +4,44 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Dark theme - primary colors */
-  --background: oklch(0.09 0 0);
-  --foreground: oklch(0.95 0 0);
-  --card: oklch(0.12 0 0);
-  --card-foreground: oklch(0.95 0 0);
-  --popover: oklch(0.12 0 0);
-  --popover-foreground: oklch(0.95 0 0);
-  
-  /* Primary - bright cyan accent */
-  --primary: oklch(0.60 0.32 190);
-  --primary-foreground: oklch(0.09 0 0);
-  
-  /* Secondary - slate */
-  --secondary: oklch(0.25 0 0);
-  --secondary-foreground: oklch(0.95 0 0);
-  
-  /* Accents */
-  --muted: oklch(0.2 0 0);
-  --muted-foreground: oklch(0.65 0 0);
-  --accent: oklch(0.60 0.32 190);
-  --accent-foreground: oklch(0.09 0 0);
-  
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.18 0 0);
-  --input: oklch(0.15 0 0);
-  --ring: oklch(0.60 0.32 190);
-  
-  /* Chart colors */
-  --chart-1: oklch(0.60 0.32 190);
-  --chart-2: oklch(0.65 0.2 280);
-  --chart-3: oklch(0.6 0.18 350);
-  --chart-4: oklch(0.7 0.15 40);
-  --chart-5: oklch(0.5 0.22 150);
-  
-  --radius: 0.75rem;
-  
-  /* Sidebar */
-  --sidebar: oklch(0.12 0 0);
-  --sidebar-foreground: oklch(0.95 0 0);
-  --sidebar-primary: oklch(0.60 0.32 190);
-  --sidebar-primary-foreground: oklch(0.09 0 0);
-  --sidebar-accent: oklch(0.2 0 0);
-  --sidebar-accent-foreground: oklch(0.95 0 0);
-  --sidebar-border: oklch(0.18 0 0);
-  --sidebar-ring: oklch(0.60 0.32 190);
-}
-
-.animate-on-scroll {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-.animate-on-scroll.animate-on-scroll--visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.dark {
-  --background: oklch(0.09 0 0);
-  --foreground: oklch(0.95 0 0);
-  --card: oklch(0.12 0 0);
-  --card-foreground: oklch(0.95 0 0);
-  --popover: oklch(0.12 0 0);
-  --popover-foreground: oklch(0.95 0 0);
-  --primary: oklch(0.60 0.32 190);
-  --primary-foreground: oklch(0.09 0 0);
-  --secondary: oklch(0.25 0 0);
-  --secondary-foreground: oklch(0.95 0 0);
-  --muted: oklch(0.2 0 0);
-  --muted-foreground: oklch(0.65 0 0);
-  --accent: oklch(0.60 0.32 190);
-  --accent-foreground: oklch(0.09 0 0);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.18 0 0);
-  --input: oklch(0.15 0 0);
-  --ring: oklch(0.60 0.32 190);
-  --chart-1: oklch(0.60 0.32 190);
-  --chart-2: oklch(0.65 0.2 280);
-  --chart-3: oklch(0.6 0.18 350);
-  --chart-4: oklch(0.7 0.15 40);
-  --chart-5: oklch(0.5 0.22 150);
-  --sidebar: oklch(0.12 0 0);
-  --sidebar-foreground: oklch(0.95 0 0);
-  --sidebar-primary: oklch(0.60 0.32 190);
-  --sidebar-primary-foreground: oklch(0.09 0 0);
-  --sidebar-accent: oklch(0.2 0 0);
-  --sidebar-accent-foreground: oklch(0.95 0 0);
-  --sidebar-border: oklch(0.18 0 0);
-  --sidebar-ring: oklch(0.60 0.32 190);
+  --background: #ffffff;
+  --foreground: #0e0e12;
+  --card: #ffffff;
+  --card-foreground: #0e0e12;
+  --popover: #ffffff;
+  --popover-foreground: #0e0e12;
+  --primary: #0e0e12;
+  --primary-foreground: #ffffff;
+  --secondary: #ececef;
+  --secondary-foreground: #0e0e12;
+  --muted: #ececef;
+  --muted-foreground: #5a5a64;
+  --accent: #c8210f;
+  --accent-foreground: #ffffff;
+  --destructive: #c8210f;
+  --destructive-foreground: #ffffff;
+  --border: #d5d5da;
+  --input: #d5d5da;
+  --ring: #0e0e12;
+  --chart-1: #6cc5f2;
+  --chart-2: #c9b4ff;
+  --chart-3: #ffa8d0;
+  --chart-4: #ffd42e;
+  --chart-5: #ff8a5c;
+  --radius: 0.5rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0e0e12;
+  --sidebar-primary: #0e0e12;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ececef;
+  --sidebar-accent-foreground: #0e0e12;
+  --sidebar-border: #d5d5da;
+  --sidebar-ring: #0e0e12;
 }
 
 @theme inline {
-  --font-sans: 'Geist', 'Geist Fallback';
-  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --font-sans: var(--font-archivo), Arial, sans-serif;
+  --font-mono: ui-monospace, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -148,7 +89,99 @@
   }
 }
 
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
+@layer components {
+  .page-gutter {
+    padding-inline: clamp(1rem, 4vw, 4rem);
+  }
+
+  /* Archivo at its widest, matching the squared EZ mark */
+  .wordmark {
+    font-stretch: 125%;
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+  }
+
+  .section-title {
+    font-stretch: 118%;
+    font-weight: 800;
+    font-size: clamp(2.1rem, 5vw, 4.25rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .button {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border-radius: 999px;
+    background: var(--foreground);
+    padding-inline: 1.5rem;
+    font-weight: 700;
+    color: var(--background);
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .button.hidden {
+    display: none;
+  }
+  .button:hover {
+    background: #fff;
+    color: var(--foreground);
+    box-shadow: inset 0 0 0 2px var(--foreground);
+  }
+
+  .field {
+    width: 100%;
+    border-radius: var(--radius);
+    border: 2px solid var(--foreground);
+    background: #fff;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+  }
+  .field::placeholder {
+    color: var(--muted-foreground);
+  }
+}
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Cards rise as they enter the viewport. Without support they are simply visible. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @supports (animation-timeline: view()) {
+    .work-card {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(70px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

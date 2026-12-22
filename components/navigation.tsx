@@ -1,175 +1,106 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useState } from 'react'
+import { Menu, X } from 'lucide-react'
+
+import { disciplines } from '@/lib/work'
 import { cn } from '@/lib/utils'
+
+const links = [
+  { href: '/projects', label: 'All work' },
+  ...disciplines.map(({ href, short }) => ({ href, label: short })),
+  { href: '/photography', label: 'Photo' },
+  { href: '/about', label: 'About' },
+]
+
+// These have no contact section of their own
+const legalPages = ['/privacy', '/terms', '/accessibility']
 
 export default function Navigation() {
   const pathname = usePathname()
-  const [isOpen, setIsOpen] = useState(false)
-  const [is3DOpen, setIs3DOpen] = useState(false)
+  const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
 
-  const navItems = [
-    { href: '/projects', label: 'All Projects' },
-    { href: '/photography', label: 'Photography' },
-    { href: '/video', label: 'Video' },
-    { href: '/motion-graphics', label: 'Motion Graphics' },
-    { href: '/design', label: 'UX Design', hidden: true },
-    { href: '/graphic-design', label: 'Graphic Design', hidden: true },
-    { href: '/web-development', label: 'Web Development', hidden: true },
-    { href: '/about', label: 'About Me' },
-  ]
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
-  const specializations = [
-    { href: '/specializations/fashion', label: '3D Fashion Design' },
-    { href: '/specializations/3d-animation', label: '3D Animation' },
-    { href: '/specializations/augmented-reality', label: 'Augmented Reality' },
-  ]
+  useEffect(() => setOpen(false), [pathname])
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (event: KeyboardEvent) => event.key === 'Escape' && setOpen(false)
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [open])
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <Link href="/" className="flex items-center space-x-2 font-bold text-xl text-accent">
-            <div className="w-10 h-10 bg-accent/10 rounded flex items-center justify-center text-accent text-sm font-bold hover:bg-accent/20 transition-colors">
-              {/* Replace this with your PNG logo */}
-              <img 
-                src="/icons/eliaszugon.png" 
-                alt="Portfolio" 
-                className="w-full h-full object-contain p-1"
-              />
-            </div>
-            <span className="hidden sm:inline"></span>
-          </Link>
+    <nav
+      aria-label="Main"
+      className={cn('fixed inset-x-0 top-0 z-50 transition-colors duration-300', (scrolled || open) && 'bg-background')}
+    >
+      <div className="page-gutter flex h-16 items-center justify-between gap-4">
+        <Link href="/" aria-label="Elias Zugon, home" className="-ml-2 block p-2">
+          {/* The logo file is white; invert it for light grounds */}
+          <img src="/icons/eliaszugon.png" alt="" className="h-9 w-auto invert" />
+        </Link>
 
-          {/* Desktop Navigation Links */}
-          <div className="hidden md:flex items-center space-x-1">
-            <div className="relative group">
-              <button className="px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200 text-foreground/70 hover:text-foreground hover:bg-muted">
-                3D Projects
-              </button>
-              <div className="absolute left-0 mt-0 w-48 bg-card border border-border rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 py-2 z-50">
-                {specializations.map(({ href, label }) => (
-                  <Link
-                    key={href}
-                    href={href}
-                    className="block px-4 py-2 text-sm text-foreground/70 hover:text-accent hover:bg-muted transition-colors"
-                  >
-                    {label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            {navItems.filter(item => !item.hidden).map(({ href, label }) => (
+        <ul className="hidden items-center gap-1 lg:flex">
+          {links.map(({ href, label }) => (
+            <li key={href}>
               <Link
-                key={href}
                 href={href}
-                className={cn(
-                  'px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200',
-                  pathname === href
-                    ? 'bg-accent/20 text-accent'
-                    : 'text-foreground/70 hover:text-foreground hover:bg-muted'
-                )}
+                aria-current={pathname === href ? 'page' : undefined}
+                className="flex h-11 items-center px-3 font-semibold decoration-2 underline-offset-8 hover:underline aria-[current=page]:underline"
               >
                 {label}
               </Link>
-            ))}
-          </div>
+            </li>
+          ))}
+        </ul>
 
-          {/* Desktop Contact CTA */}
-          <Link
-            href="/#contact"
-            className="hidden md:block px-4 py-2 rounded-lg bg-accent text-accent-foreground text-sm font-medium hover:opacity-90 transition-opacity"
-          >
+        <div className="flex items-center gap-2">
+          <a href={legalPages.includes(pathname) ? '/#contact' : '#contact'} onClick={() => setOpen(false)} className="button !min-h-11 !px-5">
             Contact
-          </Link>
-
+          </a>
           <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 rounded-lg hover:bg-muted transition-colors"
-            aria-label="Toggle menu"
+            type="button"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            className="grid size-11 place-items-center lg:hidden"
           >
-            <svg
-              className="w-6 h-6 text-foreground"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d={isOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"}
-              />
-            </svg>
+            {open ? <X className="size-7" /> : <Menu className="size-7" />}
           </button>
         </div>
-
-        {/* Mobile Menu */}
-        {isOpen && (
-          <div className="md:hidden border-t border-border bg-background">
-            <div className="px-2 pt-2 pb-3 space-y-1">
-              <button
-                onClick={() => setIs3DOpen(!is3DOpen)}
-                className="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-foreground/70 hover:text-foreground hover:bg-muted transition-colors flex items-center justify-between"
-              >
-                3D Projects
-                <svg
-                  className={`w-4 h-4 transition-transform ${is3DOpen ? 'rotate-180' : ''}`}
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-                </svg>
-              </button>
-              
-              {is3DOpen && (
-                <div className="pl-4 space-y-1">
-                  {specializations.map(({ href, label }) => (
-                    <Link
-                      key={href}
-                      href={href}
-                      onClick={() => {
-                        setIsOpen(false)
-                        setIs3DOpen(false)
-                      }}
-                      className="block px-3 py-2 rounded-lg text-sm text-foreground/70 hover:text-accent hover:bg-muted transition-colors"
-                    >
-                      {label}
-                    </Link>
-                  ))}
-                </div>
-              )}
-
-              {navItems.filter(item => !item.hidden).map(({ href, label }) => (
-                <Link
-                  key={href}
-                  href={href}
-                  onClick={() => setIsOpen(false)}
-                  className={cn(
-                    'block px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200',
-                    pathname === href
-                      ? 'bg-accent/20 text-accent'
-                      : 'text-foreground/70 hover:text-foreground hover:bg-muted'
-                  )}
-                >
-                  {label}
-                </Link>
-              ))}
-              <Link
-                href="/#contact"
-                onClick={() => setIsOpen(false)}
-                className="block w-full text-left px-3 py-2 rounded-lg bg-accent text-accent-foreground text-sm font-medium hover:opacity-90 transition-opacity"
-              >
-                Contact
-              </Link>
-            </div>
-          </div>
-        )}
       </div>
+
+      {open && (
+        <ul id="mobile-menu" className="page-gutter flex h-[calc(100dvh-4rem)] flex-col justify-center gap-1 overflow-y-auto bg-background pb-10 lg:hidden">
+          {links.map(({ href, label }) => (
+            <li key={href}>
+              <Link
+                href={href}
+                onClick={() => setOpen(false)}
+                aria-current={pathname === href ? 'page' : undefined}
+                className="wordmark block py-1.5 text-[clamp(2rem,10vw,3.5rem)] decoration-4 underline-offset-8 aria-[current=page]:underline"
+              >
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
     </nav>
   )
 }
